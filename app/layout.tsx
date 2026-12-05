@@ -13,7 +13,11 @@ import '@/styles/motion.css'
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  // Na Vercel, sem NEXT_PUBLIC_SITE_URL, usa o domínio de produção do projeto (senão a prévia no WhatsApp quebra).
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000'),
+  ),
   title: { default: `${brand.nome} — ${brand.fala}`, template: `%s | ${brand.nome}` },
   description: 'Material de construção e ferragens da fundação ao acabamento, com entrega na sua obra.',
   openGraph: { type: 'website', locale: 'pt_BR', siteName: brand.nome, images: [brand.logo.src] },
