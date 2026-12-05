@@ -1,0 +1,14 @@
+.sticker {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.outline {
+  /* Contorno de adesivo sem desfoque para destacar o uniforme azul sobre fundos escuros ou azuis. */
+  filter:
+    drop-shadow(2px 0 0 var(--paper))
+    drop-shadow(-2px 0 0 var(--paper))
+    drop-shadow(0 2px 0 var(--paper))
+    drop-shadow(0 -2px 0 var(--paper));
+}

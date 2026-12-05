@@ -1,0 +1,21 @@
+/* Sem foto: nome da categoria em tinta clara, sem listras nem moldura. */
+.placeholder {
+  display: grid;
+  place-items: end start;
+  aspect-ratio: 1;
+  padding: var(--space-3);
+  overflow: hidden;
+  background: var(--paper-cool);
+  color: rgb(13 17 20 / 0.16);
+  font-variation-settings: var(--wdth-condensed);
+  font-size: clamp(1.25rem, 6.5vw, 2.5rem);
+  font-weight: 850;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.img {
+  height: auto;
+  background-size: cover;
+  background-position: center;
+}

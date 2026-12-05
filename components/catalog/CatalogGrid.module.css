@@ -1,0 +1,33 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* Listas longas: o navegador pula o render do que está fora da tela. */
+.item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20rem;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding-block: var(--space-12);
+  border-block: var(--border);
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

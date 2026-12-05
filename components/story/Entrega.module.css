@@ -1,0 +1,58 @@
+.entrega {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.intro :global(.section-icon) {
+  margin-bottom: var(--space-2);
+}
+
+.facts {
+  display: grid;
+  margin-top: var(--space-4);
+  border-top: 2px solid var(--paper);
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-bottom: 2px solid var(--paper);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  font-variation-settings: var(--wdth-condensed);
+  font-size: 1.75rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.mascote {
+  width: clamp(132px, 42vw, 220px);
+  margin-top: var(--space-4);
+  justify-self: start;
+}
+
+@media (min-width: 56rem) {
+  .inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

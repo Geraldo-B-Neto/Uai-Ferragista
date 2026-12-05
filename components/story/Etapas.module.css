@@ -1,0 +1,231 @@
+/*
+ * Performance:
+ * - Texturas são background estático (gradiente ou SVG pequeno em data URI).
+ *   Rasterizam uma vez; nada de background-attachment: fixed nem animação nelas.
+ * - A trena separa marcas (estáticas) e preenchimento (cor sólida). Só o
+ *   preenchimento anima, com scaleY, então não há repintura durante o scroll.
+ */
+.etapas {
+  padding-top: calc(var(--section-y) + 6rem); /* espaço para o Matheus que invade */
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-6);
+  padding-bottom: var(--space-12);
+}
+
+.intro h2 {
+  max-width: 8ch;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: var(--space-4);
+  view-timeline-name: --obra;
+}
+
+/* ---------- Trena ---------- */
+.trenaCol {
+  position: relative;
+}
+
+.trena {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  contain: strict;
+}
+
+.marcas {
+  position: absolute;
+  inset: 0 12px 0 0;
+  /* marca grande a cada 50px, pequena a cada 10px */
+  background:
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.7) 0 2px, transparent 2px 50px) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.35) 0 1px, transparent 1px 10px) 0 0 / 55% 100% no-repeat;
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  background: var(--yellow);
+  transform-origin: 50% 0;
+  transform: scaleY(1);
+  opacity: 0; /* sem suporte a scroll-timeline: trena só com marcas */
+}
+
+@supports (animation-timeline: view()) {
+  .fill {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fill {
+      animation: trena-fill linear both;
+      animation-timeline: --obra;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+/* Keyframes locais: CSS Modules renomeia o nome da animação, então ela mora aqui. */
+@keyframes trena-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* ---------- Capítulos ---------- */
+.capitulos {
+  padding: 0;
+  list-style: none;
+}
+
+.cap {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 100svh;
+  padding-block: var(--space-12) var(--space-8);
+  background: var(--ink);
+  border-top: 2px solid rgb(255 255 255 / 0.18);
+}
+
+.cap[data-alt] {
+  background: var(--ink-soft);
+}
+
+.passo {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.cap h3 {
+  font-size: clamp(3rem, 16vw, 7rem);
+}
+
+.texto {
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+.prateleira {
+  display: grid;
+  margin-top: var(--space-2);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.prateleira li {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+  font-weight: 600;
+}
+
+.cta {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+}
+
+/* Amostra do material: ocupa o espaço que sobra no fim do capítulo. */
+.amostra {
+  flex: 1 1 auto;
+  min-height: 16svh;
+  margin-top: var(--space-6);
+  contain: strict;
+}
+
+.amostra[data-m='concreto'] {
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.22) 1px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(circle, rgb(255 255 255 / 0.14) 1.2px, transparent 2px) 4px 6px / 14px 14px,
+    #3a4046;
+}
+
+.amostra[data-m='tijolo'] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='32'%3E%3Cg fill='%23022B9B'%3E%3Crect x='2' y='2' width='52' height='12'/%3E%3Crect x='-26' y='18' width='52' height='12'/%3E%3Crect x='30' y='18' width='52' height='12'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 56px 32px,
+    var(--ink);
+}
+
+.amostra[data-m='cano'] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23fff' stroke-width='8'%3E%3Cpath d='M0 24h44a20 20 0 0 1 20 20v52'/%3E%3Cpath d='M0 72h20'/%3E%3Cpath d='M84 0v14'/%3E%3C/svg%3E")
+    0 0 / 96px 96px,
+    var(--blue);
+}
+
+.amostra[data-m='eletrica'] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' fill='none' stroke='%23F7DF1E' stroke-width='3'%3E%3Cpath d='M0 18 12 6l12 12L36 6l12 12'/%3E%3C/svg%3E")
+    0 0 / 48px 24px,
+    var(--ink-soft);
+  border: 2px solid rgb(255 255 255 / 0.18);
+}
+
+.amostra[data-m='pincel'] {
+  background:
+    repeating-linear-gradient(
+      -6deg,
+      var(--blue) 0 22px,
+      transparent 22px 30px,
+      var(--blue) 30px 36px,
+      transparent 36px 60px
+    ),
+    var(--paper);
+}
+
+@media (min-width: 64rem) {
+  .track {
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: var(--space-12);
+  }
+
+  .cap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-auto-rows: min-content;
+    column-gap: var(--space-12);
+    align-content: center;
+  }
+
+  .cap > :not(.amostra) {
+    grid-column: 1;
+  }
+
+  .amostra {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    min-height: 60svh;
+    margin: 0;
+  }
+}
+
+.fecho {
+  display: grid;
+  grid-template-columns: minmax(88px, 28vw) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-6);
+  padding-block: var(--space-12);
+  border-top: 2px solid rgb(255 255 255 / 0.18);
+}
+
+.fechoMascote {
+  max-width: 144px;
+}
+
+@media (min-width: 48rem) {
+  .fecho {
+    grid-template-columns: 144px minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}

@@ -1,0 +1,116 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { PortableText } from 'next-sanity'
+import { CatalogGrid } from '@/components/catalog/CatalogGrid'
+import { ProductGallery } from '@/components/catalog/ProductGallery'
+import { formatPreco, unidadeLabel, whatsappLink } from '@/lib/brand'
+import { sanityImageUrl } from '@/lib/sanity/image'
+import { getConfigLoja, getProdutoDetalhe, getProdutoSlugs } from '@/lib/sanity/data'
+import styles from './produto.module.css'
+
+type Props = { params: Promise<{ slug: string }> }
+
+// Produtos publicados depois do build são gerados na primeira visita e ficam em cache.
+export const dynamicParams = true
+
+export async function generateStaticParams() {
+  const slugs = await getProdutoSlugs()
+  return slugs.map((slug) => ({ slug }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const produto = await getProdutoDetalhe((await params).slug)
+  if (!produto) return {}
+  const og = produto.imagem ? sanityImageUrl(produto.imagem, 1200) : null
+  return {
+    title: produto.nome,
+    description: produto.descricaoCurta,
+    openGraph: og ? { images: [og] } : undefined,
+  }
+}
+
+export default async function ProdutoPage({ params }: Props) {
+  const { slug } = await params
+  const [produto, config] = await Promise.all([getProdutoDetalhe(slug), getConfigLoja()])
+  if (!produto) notFound()
+
+  const temPreco = !produto.sobConsulta && typeof produto.preco === 'number'
+  const unidade = unidadeLabel[produto.unidade] ?? produto.unidade
+
+  return (
+    <article className={`container ${styles.page}`}>
+      <nav aria-label="Trilha" className={styles.crumbs}>
+        <Link href="/produtos">Produtos</Link> /{' '}
+        <Link href={`/produtos?categoria=${produto.categoria.slug}`}>{produto.categoria.titulo}</Link>
+      </nav>
+
+      <ProductGallery imagens={produto.imagens} nome={produto.nome} categoria={produto.categoria.titulo} />
+
+      <div className={styles.info}>
+        <h1>{produto.nome}</h1>
+        {produto.marca && <p className={styles.marca}>{produto.marca}</p>}
+        {produto.descricaoCurta && <p>{produto.descricaoCurta}</p>}
+        {temPreco ? (
+          <p className={styles.price}>
+            <span className={styles.etiqueta}>{formatPreco(produto.preco!)}</span>
+            <span>/{unidade}</span>
+          </p>
+        ) : (
+          <p className={styles.consulta}>Preço sob consulta</p>
+        )}
+        <p className={styles.status}>{produto.disponivel ? 'Disponível na loja' : 'Sob encomenda'}</p>
+      </div>
+
+      {Boolean(produto.descricao?.length || produto.especificacoes?.length) && (
+        <div className={styles.detalhes}>
+          {produto.descricao && produto.descricao.length > 0 && (
+            <section aria-labelledby="sobre-produto" className={styles.texto}>
+              <h2 id="sobre-produto" className={styles.subtitulo}>
+                Sobre o produto
+              </h2>
+              <PortableText value={produto.descricao} />
+            </section>
+          )}
+          {produto.especificacoes && produto.especificacoes.length > 0 && (
+            <section aria-labelledby="specs">
+              <h2 id="specs" className={styles.subtitulo}>
+                Especificações
+              </h2>
+              <dl className={styles.specs}>
+                {produto.especificacoes.map((e, i) => (
+                  <div key={e._key ?? i}>
+                    <dt>{e.rotulo}</dt>
+                    <dd>{e.valor}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+        </div>
+      )}
+
+      {/* CTA preso acima da barra de atalhos: zona do polegar. */}
+      <div className={styles.sticky}>
+        <a
+          className="btn btn-primary"
+          href={whatsappLink(config.whatsapp, `Olá! Quero um orçamento de: ${produto.nome}`)}
+          target="_blank"
+          rel="noopener"
+          data-track={`whatsapp:${produto.slug}`}
+        >
+          Pedir orçamento no WhatsApp
+        </a>
+      </div>
+
+      {produto.relacionados.length > 0 && (
+        <section aria-labelledby="relacionados" className={styles.relacionados}>
+          <h2 id="relacionados" className={styles.relTitulo}>
+            Mais de {produto.categoria.titulo.toLowerCase()}
+          </h2>
+          <CatalogGrid produtos={produto.relacionados} whatsapp={config.whatsapp} />
+        </section>
+      )}
+    </article>
+  )
+}

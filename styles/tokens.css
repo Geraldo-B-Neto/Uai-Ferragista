@@ -1,0 +1,73 @@
+/*
+ * Direção "balcão de ferragem".
+ * Papéis das cores (respeite-os):
+ *   branco  = fundo base, a maior parte do site
+ *   tinta   = texto, bordas de elementos clicáveis, sombra dura, fundo das etapas
+ *   azul    = superfície da marca, só no hero e na entrega
+ *   amarelo = ação e informação (CTA principal, etiqueta de preço, ativo, trena). Nunca fundo de seção.
+ */
+:root {
+  /* Marca (valores exatos da identidade visual) */
+  --color-brand-blue: #022b9b;
+  --color-brand-yellow: #f7df1e;
+  --color-surface-dark: #0d1114;
+  --color-text-light: #ffffff;
+  --color-text-dark: #0d1114;
+
+  /* Apelidos por papel */
+  --ink: var(--color-text-dark);
+  --paper: var(--color-text-light);
+  --blue: var(--color-brand-blue);
+  --yellow: var(--color-brand-yellow);
+
+  /* Derivados neutros */
+  --paper-cool: #eef0f3; /* fundo de foto de produto */
+  --ink-soft: #1c2126; /* camada sobre a tinta nas etapas */
+  --muted: #59616b;
+  --rule: #0d1114;
+  --color-danger: #b42318;
+  --color-success: #067647;
+
+  /* Tipografia: Archivo variável. Contraste vem da largura (wdth). */
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --wdth-condensed: 'wdth' 62;
+  --wdth-normal: 'wdth' 100;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-h3: clamp(2.25rem, 11vw, 4rem);
+  --text-h2: clamp(2.75rem, 14vw, 6.5rem);
+  --text-display: clamp(3.25rem, 17vw, 8.5rem);
+
+  /* Espaço */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --section-y: clamp(5rem, 18vw, 9rem);
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --content-max: 76rem;
+  --measure: 34ch;
+
+  /* Forma: blocos retos, borda de 2px e sombra dura só em ação/preço */
+  --radius: 0;
+  --border: 2px solid var(--ink);
+  --shadow-hard: 4px 4px 0 var(--ink);
+
+  /* Toque e barra de atalhos */
+  --tap-min: 48px;
+  --shortcut-h: 62px;
+  --shortcut-space: calc(var(--shortcut-h) + env(safe-area-inset-bottom));
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 280ms;
+  --dur-slow: 720ms;
+}

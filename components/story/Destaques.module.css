@@ -1,0 +1,48 @@
+.destaques {
+  padding-top: calc(var(--section-y) * 0.9);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.headCopy {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.headCopy :global(.section-icon) {
+  margin-bottom: 0;
+}
+
+.mascote {
+  width: clamp(88px, 26vw, 168px);
+}
+
+.rail {
+  display: flex;
+  gap: var(--space-4);
+  max-width: var(--content-max);
+  margin: 0 auto var(--space-6);
+  padding: 0 var(--gutter) var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dois cartões e meio à vista: o meio cartão convida a arrastar. */
+.slide {
+  flex: 0 0 min(42vw, 15rem);
+  scroll-snap-align: start;
+}

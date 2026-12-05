@@ -1,0 +1,104 @@
+.bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  padding: 4px max(8px, env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right));
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--ink);
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.bar[data-hidden='true']:not(:focus-within) {
+  transform: translate3d(0, calc(100% + 1px), 0);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(var(--tap-min), 1fr));
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: var(--tap-min);
+  min-height: 54px;
+  padding: 2px;
+  font-size: 0.6875rem;
+  font-weight: 550;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 28px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* Bloco amarelo atrás do ícone ativo: aparece com opacity + scale. */
+.icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--yellow);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.icon svg {
+  position: relative;
+}
+
+.link:active .icon {
+  transform: scale(0.9);
+}
+
+.link[aria-current] .icon::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.link[aria-current] .label {
+  font-weight: 800;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  /* Desktop: régua flutuante, mesma navegação. */
+  .bar {
+    left: 50%;
+    right: auto;
+    bottom: var(--space-4);
+    width: 32rem;
+    padding: 2px 8px;
+    border: var(--border);
+    box-shadow: var(--shadow-hard);
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  .bar[data-hidden='true']:not(:focus-within) {
+    transform: translate3d(-50%, calc(100% + var(--space-8)), 0);
+  }
+}

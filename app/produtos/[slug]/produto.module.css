@@ -1,0 +1,145 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding-block: var(--space-6) var(--section-y);
+}
+
+.crumbs {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+}
+
+.info {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.info h1 {
+  font-size: var(--text-h3);
+}
+
+.marca {
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--muted);
+}
+
+.etiqueta {
+  padding: var(--space-1) var(--space-3);
+  background: var(--yellow);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+  font-variation-settings: var(--wdth-condensed);
+  font-size: 2rem;
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+.consulta {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.status {
+  color: var(--muted);
+}
+
+.detalhes {
+  display: grid;
+  gap: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: var(--border);
+}
+
+.subtitulo {
+  margin-bottom: var(--space-4);
+  font-variation-settings: var(--wdth-normal);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.texto {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.texto ul {
+  padding-left: 1.2em;
+}
+
+.specs {
+  display: grid;
+  border-top: var(--border);
+}
+
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--ink);
+}
+
+.specs dt {
+  color: var(--muted);
+}
+
+.specs dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.relacionados {
+  display: grid;
+  gap: var(--space-8);
+  padding-top: var(--section-y);
+}
+
+.relTitulo {
+  font-size: var(--text-h3);
+}
+
+/* CTA preso acima da barra de atalhos: zona do polegar. */
+.sticky {
+  position: sticky;
+  bottom: calc(var(--shortcut-space) + var(--space-3));
+  z-index: 10;
+  display: grid;
+}
+
+@media (min-width: 56rem) {
+  .page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .crumbs,
+  .detalhes,
+  .sticky,
+  .relacionados {
+    grid-column: 1 / -1;
+  }
+
+  .detalhes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-12);
+  }
+}

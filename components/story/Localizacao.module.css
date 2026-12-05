@@ -1,0 +1,83 @@
+.loc {
+  border-top: var(--border);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.endereco {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.headCopy {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.headCopy :global(.section-icon) {
+  margin-bottom: 0;
+}
+
+.mascote {
+  width: clamp(88px, 25vw, 148px);
+}
+
+.endereco address {
+  font-style: normal;
+}
+
+.acoes {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.horarios {
+  scroll-margin-top: var(--space-4);
+}
+
+.horarios h3 {
+  margin-bottom: var(--space-6);
+}
+
+.horarios table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: var(--border);
+}
+
+.horarios th,
+.horarios td {
+  padding: var(--space-4) 0;
+  border-bottom: var(--border);
+  text-align: left;
+  font-weight: 600;
+}
+
+.horarios td {
+  text-align: right;
+  font-variation-settings: var(--wdth-condensed);
+  font-size: 1.5rem;
+  font-weight: 850;
+}
+
+@media (min-width: 56rem) {
+  .inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .acoes {
+    grid-template-columns: repeat(2, max-content);
+  }
+}

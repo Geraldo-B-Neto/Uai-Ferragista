@@ -1,0 +1,105 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+}
+
+.media {
+  display: block;
+  margin-bottom: var(--space-1);
+  background: var(--paper-cool);
+  text-decoration: none;
+}
+
+.img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.nome {
+  font-variation-settings: var(--wdth-normal);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nome a {
+  text-decoration: none;
+}
+
+.nome a:hover {
+  text-decoration: underline;
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.preco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-1);
+  min-width: 0;
+}
+
+/* Etiqueta de preço da prateleira: o único amarelo do cartão. */
+.etiqueta {
+  padding: 2px 6px;
+  background: var(--yellow);
+  border: var(--border);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-variation-settings: var(--wdth-condensed);
+  font-size: 1.25rem;
+  font-weight: 850;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.unidade {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.consulta {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.orcar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding-inline: var(--space-3);
+  border: var(--border);
+  font-size: var(--text-sm);
+  font-weight: 750;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.orcar:active {
+  transform: scale(0.95);
+}
+
+.status {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}

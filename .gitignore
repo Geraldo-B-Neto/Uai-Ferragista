@@ -1,0 +1,14 @@
+node_modules/
+studio/node_modules/
+.next/
+out/
+studio/dist/
+studio/schema.json
+.sanity/
+.vercel
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+npm-debug.log*

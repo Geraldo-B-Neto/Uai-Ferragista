@@ -1,0 +1,91 @@
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+}
+
+.headCopy {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.headCopy :global(.section-icon) {
+  margin-bottom: 0;
+}
+
+.title {
+  max-width: 7ch;
+}
+
+.mascote {
+  width: clamp(96px, 28vw, 176px);
+}
+
+.linha {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border);
+}
+
+.cap {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-8);
+  border-bottom: var(--border);
+}
+
+.ano {
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.cap h3 {
+  font-size: clamp(2rem, 9vw, 3rem);
+}
+
+/* Foto do capítulo: proporção fixa evita CLS; o hotspot do Studio decide o recorte. */
+.midia {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: var(--border);
+}
+
+.fraseWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.fraseAvatar {
+  flex: 0 0 44px;
+  padding: 2px 2px 0;
+  background: var(--paper-cool);
+  border: var(--border);
+}
+
+.frase {
+  font-weight: 700;
+  color: var(--blue);
+}
+
+@media (min-width: 56rem) {
+  .cap {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: var(--space-8);
+  }
+
+  .cap > * {
+    grid-column: 2;
+  }
+
+  .ano {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+}

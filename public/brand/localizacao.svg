@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Localização">
+  <!-- PLACEHOLDER: substitua pelo ícone oficial da marca -->
+  <circle cx="32" cy="32" r="31" fill="#F7DF1E"/>
+  <g fill="none" stroke="#022B9B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 15c-7.2 0-13 5.6-13 12.6C19 37 32 50 32 50s13-13 13-22.4C45 20.6 39.2 15 32 15z"/><circle cx="32" cy="28" r="4.5"/>
+  </g>
+</svg>

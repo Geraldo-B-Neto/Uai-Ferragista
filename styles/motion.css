@@ -1,0 +1,41 @@
+/*
+ * Movimento: só dois momentos na página, ambos com transform/opacity.
+ *   1. Entrada do hero (por tempo, uma vez): .hero-in e .hero-mascote
+ *   2. Trena das etapas (por scroll, no compositor): keyframes em Etapas.module.css
+ * Atenção: keyframes globais daqui não podem ser usados dentro de .module.css,
+ * porque o CSS Modules renomeia o nome da animação.
+ * Nada de revelação em cada seção: menos efeito, mais impacto e menos custo.
+ */
+
+@keyframes kf-in {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes kf-placa {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) rotate(-2deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+}
+
+@keyframes kf-mascote {
+  from { opacity: 0; transform: translate3d(0, 18%, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: kf-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(var(--d, 0) * 110ms);
+  }
+
+  .hero-placa {
+    transform-origin: 0 100%;
+    animation: kf-placa var(--dur-slow) var(--ease-out) both;
+    animation-delay: 120ms;
+  }
+
+  .hero-mascote {
+    animation: kf-mascote 900ms var(--ease-out) both;
+    animation-delay: 360ms;
+  }
+}

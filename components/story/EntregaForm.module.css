@@ -1,0 +1,61 @@
+.form {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-weight: 650;
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field textarea {
+  min-height: var(--tap-min);
+  padding: var(--space-3);
+  /* 16px evita o zoom automático do iOS ao focar. */
+  font-size: 1rem;
+  font-weight: 400;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.field input[aria-invalid] {
+  border-color: var(--color-danger);
+  border-width: 3px;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.error {
+  color: var(--color-danger);
+  font-weight: 650;
+}
+
+.ok {
+  color: var(--color-success);
+  font-weight: 650;
+}
+
+.ok:empty,
+.error:empty {
+  display: none;
+}

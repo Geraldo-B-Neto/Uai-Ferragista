@@ -1,0 +1,58 @@
+/* Abas de texto roláveis. Ativa = sublinhado de tinta. */
+.wrap {
+  margin-inline: calc(var(--gutter) * -1);
+  border-bottom: var(--border);
+}
+
+.list {
+  display: flex;
+  gap: var(--space-6);
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.list li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  font-weight: 650;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 5px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.chip[aria-current] {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.chip[aria-current]::after {
+  transform: scaleX(1);
+}

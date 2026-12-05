@@ -1,0 +1,37 @@
+.wrap {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.trilho {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--paper-cool);
+}
+
+.dica {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}

@@ -1,0 +1,117 @@
+.hero {
+  position: relative;
+  z-index: 2; /* o mascote passa por cima da seção seguinte */
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54%;
+  grid-template-areas:
+    'marca marca'
+    'placa placa'
+    'apoio mascote';
+  align-items: end;
+  min-height: calc(100svh - var(--shortcut-space));
+  padding-top: var(--space-6);
+}
+
+.marca {
+  grid-area: marca;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  align-self: start;
+  font-variation-settings: var(--wdth-condensed);
+  font-weight: 850;
+  font-size: 1.375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.marca img {
+  width: 48px;
+  height: 48px;
+}
+
+/* A placa de obra com a fala. A ponta aponta para o Matheus. */
+.placa {
+  grid-area: placa;
+  position: relative;
+  align-self: center;
+  margin-block: var(--space-8) var(--space-6);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  font-size: var(--text-display);
+  line-height: 0.86;
+}
+
+.placa::after {
+  content: '';
+  position: absolute;
+  right: 22%;
+  bottom: -26px;
+  width: 0;
+  height: 0;
+  border-left: 26px solid transparent;
+  border-top: 26px solid var(--ink);
+}
+
+.placa::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  right: calc(22% + 3px);
+  bottom: -19px;
+  width: 0;
+  height: 0;
+  border-left: 19px solid transparent;
+  border-top: 19px solid var(--paper);
+}
+
+.apoio {
+  grid-area: apoio;
+  display: grid;
+  gap: var(--space-6);
+  padding-bottom: var(--space-12);
+}
+
+.ctas {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Matheus sai pela borda inferior e invade a seção seguinte. */
+.mascote {
+  grid-area: mascote;
+  align-self: end;
+  justify-self: end;
+  width: 100%;
+  max-width: 440px;
+  margin-right: calc(var(--gutter) * -1);
+  /* translate (não transform) para não brigar com a animação de entrada */
+  translate: 0 22%;
+  pointer-events: none;
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-areas:
+      'marca marca'
+      'placa mascote'
+      'apoio mascote';
+    column-gap: var(--space-12);
+  }
+
+  .placa {
+    font-size: clamp(4rem, 8.5vw, 8.5rem);
+  }
+
+  .ctas {
+    grid-template-columns: repeat(2, max-content);
+  }
+}

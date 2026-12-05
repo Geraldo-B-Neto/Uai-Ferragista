@@ -1,0 +1,35 @@
+{
+  "name": "uai-ferragista",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "studio": "npm --prefix studio run dev",
+    "studio:install": "npm --prefix studio install",
+    "analyze": "next analyze"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "@sanity/image-url": "^2.2.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "motion": "^15.0.1",
+    "next": "^16.5.0",
+    "next-sanity": "^13.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}
