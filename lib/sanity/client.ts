@@ -22,7 +22,14 @@ type FetchArgs<T> = {
   fallback: () => T
 }
 
+// Em dev não guarda cache: o que for publicado no Studio aparece no próximo reload.
+// Em produção, 1 h de cache; o webhook (/api/revalidate) invalida antes disso.
+const REVALIDATE = process.env.NODE_ENV === 'development' ? 0 : 3600
+
 export async function fetchContent<T>({ query, params = {}, tags, fallback }: FetchArgs<T>): Promise<T> {
   if (!sanityClient) return fallback()
-  return sanityClient.fetch<T>(query, params, { next: { revalidate: 3600, tags } })
+  return sanityClient.fetch<T>(query, params, {
+    useCdn: REVALIDATE > 0,
+    next: { revalidate: REVALIDATE, tags },
+  })
 }
