@@ -48,11 +48,16 @@
 .mascote {
   width: clamp(132px, 42vw, 220px);
   margin-top: var(--space-4);
-  justify-self: start;
+  /* Celular: centralizado. Desktop: alinhado com o texto. */
+  justify-self: center;
 }
 
 @media (min-width: 56rem) {
   .inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mascote {
+    justify-self: start;
   }
 }

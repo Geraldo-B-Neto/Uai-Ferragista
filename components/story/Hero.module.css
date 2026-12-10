@@ -97,6 +97,53 @@
   pointer-events: none;
 }
 
+/*
+ * Celular: o Matheus sobe e encosta no balão (a ponta do boné fica atrás dele),
+ * e a ponta do balão vira uma cauda inclinada que desce até a altura da boca.
+ * Medidas em vw: mascote, cauda e balão escalam juntos em qualquer largura.
+ * Mascote = 54vw de largura (altura ~70vw); boca a ~34% da altura e ~60% da largura.
+ */
+@media (max-width: 47.99rem) {
+  .placa {
+    z-index: 1; /* balão na frente do boné */
+    align-self: end; /* sobra de altura vai para cima: o mascote sempre encosta no balão */
+  }
+
+  .placa::before,
+  .placa::after {
+    left: calc(54vw - var(--gutter));
+    right: auto;
+    top: 100%;
+    bottom: auto;
+    width: 15vw;
+    height: 23vw;
+    border: 0;
+  }
+
+  /* Contorno da cauda, na cor da tinta. */
+  .placa::after {
+    background: var(--ink);
+    clip-path: polygon(0 0, 48% 0, 100% 100%);
+  }
+
+  /* Miolo branco: cobre a borda de baixo do balão para a cauda sair dele. */
+  .placa::before {
+    margin-top: -3px;
+    background: var(--paper);
+    clip-path: polygon(4px 0, calc(48% - 3px) 0, calc(100% - 4px) calc(100% - 10px));
+  }
+
+  .mascote {
+    position: relative;
+    z-index: 0;
+    align-self: start;
+    width: 54vw;
+    max-width: none;
+    /* Encosta no balão: desfaz a margem dele e esconde ~6% (topo do boné) atrás. */
+    translate: 0 calc(-6% - var(--space-6));
+  }
+}
+
 @media (min-width: 48rem) {
   .grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
