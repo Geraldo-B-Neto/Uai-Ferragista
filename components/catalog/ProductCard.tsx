@@ -1,17 +1,15 @@
 import Link from 'next/link'
 import { SanityImage } from '@/components/ui/SanityImage'
 import { AddToCart } from '@/components/cart/AddToCart'
-import { formatPreco, unidadeLabel } from '@/lib/brand'
 import { paraCarrinho } from '@/lib/cart/pedido'
 import type { Produto } from '@/types/content'
+import { Preco } from './Preco'
 import styles from './ProductCard.module.css'
 
 type Props = { produto: Produto }
 
 /** Foto, nome, preço e uma ação. Nada além disso. */
 export function ProductCard({ produto }: Props) {
-  const temPreco = !produto.sobConsulta && typeof produto.preco === 'number'
-  const unidade = unidadeLabel[produto.unidade] ?? produto.unidade
   return (
     <article className={styles.card}>
       <Link href={`/produtos/${produto.slug}`} className={styles.media} data-track={`produto:${produto.slug}`} tabIndex={-1} aria-hidden>
@@ -27,14 +25,10 @@ export function ProductCard({ produto }: Props) {
         <Link href={`/produtos/${produto.slug}`}>{produto.nome}</Link>
       </h3>
       <div className={styles.rodape}>
-        {temPreco ? (
-          <p className={styles.preco}>
-            <span className={styles.etiqueta}>{formatPreco(produto.preco!)}</span>
-            <span className={styles.unidade}>/{unidade}</span>
-          </p>
-        ) : (
-          <p className={styles.consulta}>Sob consulta</p>
-        )}
+        <Preco
+          produto={produto}
+          classes={{ preco: styles.preco, etiqueta: styles.etiqueta, unidade: styles.unidade, de: styles.de, consulta: styles.consulta }}
+        />
         {!produto.disponivel && <p className={styles.status}>Sob encomenda</p>}
       </div>
       {/* Única ilha de JS do cartão. */}

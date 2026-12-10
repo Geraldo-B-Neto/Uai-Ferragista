@@ -5,7 +5,8 @@ import { PortableText } from 'next-sanity'
 import { AddToCart } from '@/components/cart/AddToCart'
 import { CatalogGrid } from '@/components/catalog/CatalogGrid'
 import { ProductGallery } from '@/components/catalog/ProductGallery'
-import { formatPreco, unidadeLabel, whatsappLink } from '@/lib/brand'
+import { Preco } from '@/components/catalog/Preco'
+import { whatsappLink } from '@/lib/brand'
 import { paraCarrinho } from '@/lib/cart/pedido'
 import { sanityImageUrl } from '@/lib/sanity/image'
 import { getConfigLoja, getProdutoDetalhe, getProdutoSlugs } from '@/lib/sanity/data'
@@ -37,8 +38,9 @@ export default async function ProdutoPage({ params }: Props) {
   const [produto, config] = await Promise.all([getProdutoDetalhe(slug), getConfigLoja()])
   if (!produto) notFound()
 
-  const temPreco = !produto.sobConsulta && typeof produto.preco === 'number'
-  const unidade = unidadeLabel[produto.unidade] ?? produto.unidade
+  const validade = produto.promo?.fim
+    ? new Date(produto.promo.fim).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' })
+    : null
 
   return (
     <article className={`container ${styles.page}`}>
@@ -53,14 +55,12 @@ export default async function ProdutoPage({ params }: Props) {
         <h1>{produto.nome}</h1>
         {produto.marca && <p className={styles.marca}>{produto.marca}</p>}
         {produto.descricaoCurta && <p>{produto.descricaoCurta}</p>}
-        {temPreco ? (
-          <p className={styles.price}>
-            <span className={styles.etiqueta}>{formatPreco(produto.preco!)}</span>
-            <span>/{unidade}</span>
-          </p>
-        ) : (
-          <p className={styles.consulta}>Preço sob consulta</p>
-        )}
+        <Preco
+          produto={produto}
+          classes={{ preco: styles.price, etiqueta: styles.etiqueta, de: styles.de, consulta: styles.consulta }}
+          consultaTexto="Preço sob consulta"
+        />
+        {produto.promo && <p className={styles.promo}>Preço de promoção{validade ? ` até ${validade}` : ''}.</p>}
         <p className={styles.status}>{produto.disponivel ? 'Disponível na loja' : 'Sob encomenda'}</p>
         <a
           className={styles.duvida}

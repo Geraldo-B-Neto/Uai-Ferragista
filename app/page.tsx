@@ -3,13 +3,15 @@ import { Entrega } from '@/components/story/Entrega'
 import { Etapas } from '@/components/story/Etapas'
 import { Hero } from '@/components/story/Hero'
 import { Localizacao } from '@/components/story/Localizacao'
+import { Promocoes } from '@/components/story/Promocoes'
 import { Sobre } from '@/components/story/Sobre'
-import { getCapitulos, getConfigLoja, getEtapas, getDestaques } from '@/lib/sanity/data'
+import { getCapitulos, getConfigLoja, getDestaques, getEtapas, getPromocoes } from '@/lib/sanity/data'
 
 export default async function Home() {
-  const [config, categorias, destaques, capitulos] = await Promise.all([
+  const [config, categorias, promocoes, destaques, capitulos] = await Promise.all([
     getConfigLoja(),
     getEtapas(),
+    getPromocoes(),
     getDestaques(),
     getCapitulos(),
   ])
@@ -18,6 +20,7 @@ export default async function Home() {
     <>
       <Hero whatsapp={config.whatsapp} />
       <Etapas categorias={categorias} />
+      <Promocoes promocoes={promocoes} whatsapp={config.whatsapp} />
       <Destaques produtos={destaques} />
       <Entrega entrega={config.entrega} />
       <Sobre capitulos={capitulos} />

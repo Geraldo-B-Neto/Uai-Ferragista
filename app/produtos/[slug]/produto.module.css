@@ -32,6 +32,7 @@
 
 .price {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-2);
   color: var(--muted);
@@ -47,6 +48,15 @@
   font-size: 2rem;
   font-weight: 850;
   line-height: 1.1;
+}
+
+.de {
+  flex-basis: 100%;
+  font-size: var(--text-md);
+}
+
+.promo {
+  font-weight: 700;
 }
 
 .consulta {

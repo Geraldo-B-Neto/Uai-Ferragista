@@ -6,6 +6,11 @@ const imagemProjection = /* groq */ `{
   asset->{ _id, metadata{ lqip, dimensions } }
 }`
 
+// Promoção no ar ligada ao produto (^), com preço promocional. A mais barata vence.
+const promoAtiva = /* groq */ `*[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)
+  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())
+] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim }`
+
 const produtoCard = /* groq */ `{
   _id, nome, "slug": slug.current,
   "categoria": categoria->{ titulo, "slug": slug.current },
@@ -13,6 +18,7 @@ const produtoCard = /* groq */ `{
   "sobConsulta": coalesce(sobConsulta, false),
   "disponivel": coalesce(disponivel, true),
   destaque,
+  "promo": ${promoAtiva},
   "imagem": imagens[0]${imagemProjection}
 }`
 
@@ -54,6 +60,7 @@ export const produtoDetalheQuery = defineQuery(`
     "sobConsulta": coalesce(sobConsulta, false),
     "disponivel": coalesce(disponivel, true),
     destaque,
+    "promo": ${promoAtiva},
     "imagem": imagens[0]${imagemProjection},
     "imagens": coalesce(imagens[]${imagemProjection}, []),
     descricao,
@@ -72,7 +79,20 @@ export const produtosPorIdsQuery = defineQuery(`
   *[_type == "produto" && _id in $ids] {
     _id, nome, "slug": slug.current, unidade, preco,
     "sobConsulta": coalesce(sobConsulta, false),
-    "disponivel": coalesce(disponivel, true)
+    "disponivel": coalesce(disponivel, true),
+    "promo": ${promoAtiva}
+  }
+`)
+
+// Promoções no ar, as que terminam antes primeiro.
+export const promocoesQuery = defineQuery(`
+  *[_type == "destaque" && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())]
+  | order(coalesce(fim, "9999-12-31") asc, _createdAt desc) [0...8] {
+    _id, titulo, subtitulo, fim, precoPromocional,
+    "imagem": imagem${imagemProjection},
+    "produto": select(link->_type == "produto" => link->${produtoCard}),
+    "categoria": select(link->_type == "categoria" => link->{ titulo, "slug": slug.current }),
+    "servico": select(link->_type == "servico" => link->{ nome, ctaTexto })
   }
 `)
 

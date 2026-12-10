@@ -13,6 +13,8 @@ export type ItemCarrinho = {
   unidade: Unidade
   /** null = preço sob consulta, combinado no WhatsApp. */
   preco: number | null
+  /** Preço com promoção do Studio aplicada. */
+  promo?: boolean
   disponivel: boolean
   qtd: number
 }
@@ -20,15 +22,23 @@ export type ItemCarrinho = {
 /** O que o botão "Adicionar" precisa saber do produto. */
 export type ProdutoCarrinho = Omit<ItemCarrinho, 'qtd'>
 
-export function paraCarrinho(p: Pick<Produto, '_id' | 'slug' | 'nome' | 'unidade' | 'preco' | 'sobConsulta' | 'disponivel'>): ProdutoCarrinho {
-  return {
-    id: p._id,
-    slug: p.slug,
-    nome: p.nome,
-    unidade: p.unidade,
-    preco: !p.sobConsulta && typeof p.preco === 'number' ? p.preco : null,
-    disponivel: p.disponivel,
+type ProdutoBase = Pick<Produto, '_id' | 'slug' | 'nome' | 'unidade' | 'preco' | 'sobConsulta' | 'disponivel' | 'promo'>
+
+/**
+ * Preço que vale agora. Promoção no ar ganha do preço normal (mesmo de item "sob consulta");
+ * `de` é o preço normal, só quando dá pra mostrar riscado.
+ */
+export function precoAtual(p: Pick<Produto, 'preco' | 'sobConsulta' | 'promo'>) {
+  const normal = !p.sobConsulta && typeof p.preco === 'number' ? p.preco : null
+  if (p.promo && typeof p.promo.preco === 'number') {
+    return { valor: p.promo.preco, de: normal !== null && normal > p.promo.preco ? normal : null, promo: true }
   }
+  return { valor: normal, de: null, promo: false }
+}
+
+export function paraCarrinho(p: ProdutoBase): ProdutoCarrinho {
+  const { valor, promo } = precoAtual(p)
+  return { id: p._id, slug: p.slug, nome: p.nome, unidade: p.unidade, preco: valor, promo, disponivel: p.disponivel }
 }
 
 export function resumo(itens: ItemCarrinho[]) {
@@ -61,7 +71,8 @@ export function mensagemPedido(itens: ItemCarrinho[], d: DadosPedido) {
     const un = i.unidade === 'un' ? '' : ` (${unidadeLabel[i.unidade] ?? i.unidade})`
     const valor = i.preco === null ? 'preço a consultar' : formatPreco(i.preco * i.qtd)
     const encomenda = i.disponivel ? '' : ', sob encomenda'
-    return `• ${i.qtd}× ${i.nome}${un}${encomenda} — ${valor}`
+    const promo = i.promo && i.preco !== null ? ' (promoção)' : ''
+    return `• ${i.qtd}× ${i.nome}${un}${encomenda} — ${valor}${promo}`
   })
 
   const totalTxt =

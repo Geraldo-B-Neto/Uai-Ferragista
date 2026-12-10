@@ -40,6 +40,8 @@ export type Produto = {
   sobConsulta: boolean
   disponivel: boolean
   destaque?: boolean
+  /** Promoção no ar com preço promocional (documento "destaque" ligado ao produto). */
+  promo?: { preco: number; fim?: string } | null
   imagem?: SanityImage
 }
 
@@ -88,4 +90,17 @@ export type ConfigLoja = {
 }
 
 /** Dados mínimos de um produto para conferir o carrinho. */
-export type ProdutoPreco = Pick<Produto, '_id' | 'nome' | 'slug' | 'unidade' | 'preco' | 'sobConsulta' | 'disponivel'>
+export type ProdutoPreco = Pick<Produto, '_id' | 'nome' | 'slug' | 'unidade' | 'preco' | 'sobConsulta' | 'disponivel' | 'promo'>
+
+/** Documento "Destaque / Promoção" do Studio, já filtrado pelas datas de validade. */
+export type Promocao = {
+  _id: string
+  titulo: string
+  subtitulo?: string
+  fim?: string
+  precoPromocional?: number
+  imagem?: SanityImage | null
+  produto?: Produto | null
+  categoria?: Pick<Categoria, 'titulo' | 'slug'> | null
+  servico?: { nome: string; ctaTexto?: string } | null
+}

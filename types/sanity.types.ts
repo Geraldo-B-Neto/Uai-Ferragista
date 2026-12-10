@@ -148,6 +148,7 @@ export type Destaque = {
   subtitulo?: string;
   imagem?: ImagemComAlt;
   link?: ProdutoReference | CategoriaReference | ServicoReference;
+  precoPromocional?: number;
   inicio?: string;
   fim?: string;
 };
@@ -440,7 +441,7 @@ export type EtapasQueryResult = Array<{
 
 // Source: ../lib/sanity/queries.ts
 // Variable: produtosQuery
-// Query: *[_type == "produto"    && ($categoria == "" || categoria->slug.current == $categoria)    && ($q == "" || nome match $q + "*" || marca match $q + "*" || count(tags[@ match $q + "*"]) > 0)  ] | order(destaque desc, nome asc) {  _id, nome, "slug": slug.current,  "categoria": categoria->{ titulo, "slug": slug.current },  marca, descricaoCurta, unidade, preco,  "sobConsulta": coalesce(sobConsulta, false),  "disponivel": coalesce(disponivel, true),  destaque,  "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}}
+// Query: *[_type == "produto"    && ($categoria == "" || categoria->slug.current == $categoria)    && ($q == "" || nome match $q + "*" || marca match $q + "*" || count(tags[@ match $q + "*"]) > 0)  ] | order(destaque desc, nome asc) {  _id, nome, "slug": slug.current,  "categoria": categoria->{ titulo, "slug": slug.current },  marca, descricaoCurta, unidade, preco,  "sobConsulta": coalesce(sobConsulta, false),  "disponivel": coalesce(disponivel, true),  destaque,  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },  "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}}
 export type ProdutosQueryResult = Array<{
   _id: string;
   nome: string | null;
@@ -456,6 +457,10 @@ export type ProdutosQueryResult = Array<{
   sobConsulta: boolean | false;
   disponivel: boolean | true;
   destaque: boolean | null;
+  promo: {
+    preco: number;
+    fim: string | null;
+  } | null;
   imagem: {
     alt: string | null;
     hotspot: SanityImageHotspot | null;
@@ -472,7 +477,7 @@ export type ProdutosQueryResult = Array<{
 
 // Source: ../lib/sanity/queries.ts
 // Variable: destaquesQuery
-// Query: *[_type == "produto" && destaque == true] | order(nome asc) [0...8] {  _id, nome, "slug": slug.current,  "categoria": categoria->{ titulo, "slug": slug.current },  marca, descricaoCurta, unidade, preco,  "sobConsulta": coalesce(sobConsulta, false),  "disponivel": coalesce(disponivel, true),  destaque,  "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}}
+// Query: *[_type == "produto" && destaque == true] | order(nome asc) [0...8] {  _id, nome, "slug": slug.current,  "categoria": categoria->{ titulo, "slug": slug.current },  marca, descricaoCurta, unidade, preco,  "sobConsulta": coalesce(sobConsulta, false),  "disponivel": coalesce(disponivel, true),  destaque,  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },  "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}}
 export type DestaquesQueryResult = Array<{
   _id: string;
   nome: string | null;
@@ -488,6 +493,10 @@ export type DestaquesQueryResult = Array<{
   sobConsulta: boolean | false;
   disponivel: boolean | true;
   destaque: true;
+  promo: {
+    preco: number;
+    fim: string | null;
+  } | null;
   imagem: {
     alt: string | null;
     hotspot: SanityImageHotspot | null;
@@ -504,7 +513,7 @@ export type DestaquesQueryResult = Array<{
 
 // Source: ../lib/sanity/queries.ts
 // Variable: produtoPorSlugQuery
-// Query: *[_type == "produto" && slug.current == $slug][0] {  _id, nome, "slug": slug.current,  "categoria": categoria->{ titulo, "slug": slug.current },  marca, descricaoCurta, unidade, preco,  "sobConsulta": coalesce(sobConsulta, false),  "disponivel": coalesce(disponivel, true),  destaque,  "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}}
+// Query: *[_type == "produto" && slug.current == $slug][0] {  _id, nome, "slug": slug.current,  "categoria": categoria->{ titulo, "slug": slug.current },  marca, descricaoCurta, unidade, preco,  "sobConsulta": coalesce(sobConsulta, false),  "disponivel": coalesce(disponivel, true),  destaque,  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },  "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}}
 export type ProdutoPorSlugQueryResult = {
   _id: string;
   nome: string | null;
@@ -520,6 +529,10 @@ export type ProdutoPorSlugQueryResult = {
   sobConsulta: boolean | false;
   disponivel: boolean | true;
   destaque: boolean | null;
+  promo: {
+    preco: number;
+    fim: string | null;
+  } | null;
   imagem: {
     alt: string | null;
     hotspot: SanityImageHotspot | null;
@@ -536,7 +549,7 @@ export type ProdutoPorSlugQueryResult = {
 
 // Source: ../lib/sanity/queries.ts
 // Variable: produtoDetalheQuery
-// Query: *[_type == "produto" && slug.current == $slug][0] {    _id, nome, "slug": slug.current,    "categoria": categoria->{ titulo, "slug": slug.current },    marca, descricaoCurta, unidade, preco,    "sobConsulta": coalesce(sobConsulta, false),    "disponivel": coalesce(disponivel, true),    destaque,    "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }},    "imagens": coalesce(imagens[]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}, []),    descricao,    especificacoes[]{ _key, rotulo, valor },    "relacionados": *[_type == "produto" && categoria._ref == ^.categoria._ref && _id != ^._id]      | order(destaque desc, nome asc) [0...4] {  _id, nome, "slug": slug.current,  "categoria": categoria->{ titulo, "slug": slug.current },  marca, descricaoCurta, unidade, preco,  "sobConsulta": coalesce(sobConsulta, false),  "disponivel": coalesce(disponivel, true),  destaque,  "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}}  }
+// Query: *[_type == "produto" && slug.current == $slug][0] {    _id, nome, "slug": slug.current,    "categoria": categoria->{ titulo, "slug": slug.current },    marca, descricaoCurta, unidade, preco,    "sobConsulta": coalesce(sobConsulta, false),    "disponivel": coalesce(disponivel, true),    destaque,    "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },    "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }},    "imagens": coalesce(imagens[]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}, []),    descricao,    especificacoes[]{ _key, rotulo, valor },    "relacionados": *[_type == "produto" && categoria._ref == ^.categoria._ref && _id != ^._id]      | order(destaque desc, nome asc) [0...4] {  _id, nome, "slug": slug.current,  "categoria": categoria->{ titulo, "slug": slug.current },  marca, descricaoCurta, unidade, preco,  "sobConsulta": coalesce(sobConsulta, false),  "disponivel": coalesce(disponivel, true),  destaque,  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },  "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}}  }
 export type ProdutoDetalheQueryResult = {
   _id: string;
   nome: string | null;
@@ -552,6 +565,10 @@ export type ProdutoDetalheQueryResult = {
   sobConsulta: boolean | false;
   disponivel: boolean | true;
   destaque: boolean | null;
+  promo: {
+    preco: number;
+    fim: string | null;
+  } | null;
   imagem: {
     alt: string | null;
     hotspot: SanityImageHotspot | null;
@@ -612,6 +629,10 @@ export type ProdutoDetalheQueryResult = {
     sobConsulta: boolean | false;
     disponivel: boolean | true;
     destaque: boolean | null;
+    promo: {
+      preco: number;
+      fim: string | null;
+    } | null;
     imagem: {
       alt: string | null;
       hotspot: SanityImageHotspot | null;
@@ -634,7 +655,7 @@ export type ProdutoSlugsQueryResult = Array<string>;
 
 // Source: ../lib/sanity/queries.ts
 // Variable: produtosPorIdsQuery
-// Query: *[_type == "produto" && _id in $ids] {    _id, nome, "slug": slug.current, unidade, preco,    "sobConsulta": coalesce(sobConsulta, false),    "disponivel": coalesce(disponivel, true)  }
+// Query: *[_type == "produto" && _id in $ids] {    _id, nome, "slug": slug.current, unidade, preco,    "sobConsulta": coalesce(sobConsulta, false),    "disponivel": coalesce(disponivel, true),    "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim }  }
 export type ProdutosPorIdsQueryResult = Array<{
   _id: string;
   nome: string | null;
@@ -643,6 +664,127 @@ export type ProdutosPorIdsQueryResult = Array<{
   preco: number | null;
   sobConsulta: boolean | false;
   disponivel: boolean | true;
+  promo: {
+    preco: number;
+    fim: string | null;
+  } | null;
+}>;
+
+// Source: ../lib/sanity/queries.ts
+// Variable: promocoesQuery
+// Query: *[_type == "destaque" && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())]  | order(coalesce(fim, "9999-12-31") asc, _createdAt desc) [0...8] {    _id, titulo, subtitulo, fim, precoPromocional,    "imagem": imagem{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }},    "produto": select(link->_type == "produto" => link->{  _id, nome, "slug": slug.current,  "categoria": categoria->{ titulo, "slug": slug.current },  marca, descricaoCurta, unidade, preco,  "sobConsulta": coalesce(sobConsulta, false),  "disponivel": coalesce(disponivel, true),  destaque,  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },  "imagem": imagens[0]{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}}),    "categoria": select(link->_type == "categoria" => link->{ titulo, "slug": slug.current }),    "servico": select(link->_type == "servico" => link->{ nome, ctaTexto })  }
+export type PromocoesQueryResult = Array<{
+  _id: string;
+  titulo: string | null;
+  subtitulo: string | null;
+  fim: string | null;
+  precoPromocional: number | null;
+  imagem: {
+    alt: string | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    asset: {
+      _id: string;
+      metadata: {
+        lqip: string | null;
+        dimensions: SanityImageDimensions | null;
+      } | null;
+    } | null;
+  } | null;
+  produto:
+    | {
+        _id: string;
+        nome: null;
+        slug: string | null;
+        categoria: null;
+        marca: null;
+        descricaoCurta: null;
+        unidade: null;
+        preco: null;
+        sobConsulta: false;
+        disponivel: true;
+        destaque: null;
+        promo: {
+          preco: number;
+          fim: string | null;
+        } | null;
+        imagem: null;
+      }
+    | {
+        _id: string;
+        nome: string | null;
+        slug: string | null;
+        categoria: null;
+        marca: null;
+        descricaoCurta: null;
+        unidade: null;
+        preco: null;
+        sobConsulta: false;
+        disponivel: true;
+        destaque: null;
+        promo: {
+          preco: number;
+          fim: string | null;
+        } | null;
+        imagem: null;
+      }
+    | {
+        _id: string;
+        nome: string | null;
+        slug: string | null;
+        categoria: {
+          titulo: string | null;
+          slug: string | null;
+        } | null;
+        marca: string | null;
+        descricaoCurta: string | null;
+        unidade: "caixa" | "kg" | "lata" | "m" | "m2" | "saco" | "un" | null;
+        preco: number | null;
+        sobConsulta: boolean | false;
+        disponivel: boolean | true;
+        destaque: boolean | null;
+        promo: {
+          preco: number;
+          fim: string | null;
+        } | null;
+        imagem: {
+          alt: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          } | null;
+        } | null;
+      }
+    | null;
+  categoria:
+    | {
+        titulo: null;
+        slug: string | null;
+      }
+    | {
+        titulo: string | null;
+        slug: string | null;
+      }
+    | null;
+  servico:
+    | {
+        nome: null;
+        ctaTexto: null;
+      }
+    | {
+        nome: string | null;
+        ctaTexto: null;
+      }
+    | {
+        nome: string | null;
+        ctaTexto: string | null;
+      }
+    | null;
 }>;
 
 // Source: ../lib/sanity/queries.ts
@@ -724,12 +866,13 @@ declare global {
   interface SanityQueries {
     '\n  *[_type == "categoria"] | order(ordem asc) {\n    _id, titulo, "slug": slug.current, etapa, corDestaque, ordem\n  }\n': CategoriasQueryResult;
     '\n  *[_type == "categoria"] | order(ordem asc) {\n    _id, titulo, "slug": slug.current, etapa, ordem,\n    "itens": *[_type == "produto" && references(^._id)] | order(destaque desc, nome asc) [0...3].nome\n  }\n': EtapasQueryResult;
-    '\n  *[_type == "produto"\n    && ($categoria == "" || categoria->slug.current == $categoria)\n    && ($q == "" || nome match $q + "*" || marca match $q + "*" || count(tags[@ match $q + "*"]) > 0)\n  ] | order(destaque desc, nome asc) {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n': ProdutosQueryResult;
-    '\n  *[_type == "produto" && destaque == true] | order(nome asc) [0...8] {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n': DestaquesQueryResult;
-    '\n  *[_type == "produto" && slug.current == $slug][0] {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n': ProdutoPorSlugQueryResult;
-    '\n  *[_type == "produto" && slug.current == $slug][0] {\n    _id, nome, "slug": slug.current,\n    "categoria": categoria->{ titulo, "slug": slug.current },\n    marca, descricaoCurta, unidade, preco,\n    "sobConsulta": coalesce(sobConsulta, false),\n    "disponivel": coalesce(disponivel, true),\n    destaque,\n    "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n},\n    "imagens": coalesce(imagens[]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}, []),\n    descricao,\n    especificacoes[]{ _key, rotulo, valor },\n    "relacionados": *[_type == "produto" && categoria._ref == ^.categoria._ref && _id != ^._id]\n      | order(destaque desc, nome asc) [0...4] {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n  }\n': ProdutoDetalheQueryResult;
+    '\n  *[_type == "produto"\n    && ($categoria == "" || categoria->slug.current == $categoria)\n    && ($q == "" || nome match $q + "*" || marca match $q + "*" || count(tags[@ match $q + "*"]) > 0)\n  ] | order(destaque desc, nome asc) {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)\n  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())\n] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n': ProdutosQueryResult;
+    '\n  *[_type == "produto" && destaque == true] | order(nome asc) [0...8] {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)\n  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())\n] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n': DestaquesQueryResult;
+    '\n  *[_type == "produto" && slug.current == $slug][0] {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)\n  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())\n] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n': ProdutoPorSlugQueryResult;
+    '\n  *[_type == "produto" && slug.current == $slug][0] {\n    _id, nome, "slug": slug.current,\n    "categoria": categoria->{ titulo, "slug": slug.current },\n    marca, descricaoCurta, unidade, preco,\n    "sobConsulta": coalesce(sobConsulta, false),\n    "disponivel": coalesce(disponivel, true),\n    destaque,\n    "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)\n  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())\n] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },\n    "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n},\n    "imagens": coalesce(imagens[]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}, []),\n    descricao,\n    especificacoes[]{ _key, rotulo, valor },\n    "relacionados": *[_type == "produto" && categoria._ref == ^.categoria._ref && _id != ^._id]\n      | order(destaque desc, nome asc) [0...4] {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)\n  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())\n] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n  }\n': ProdutoDetalheQueryResult;
     '\n  *[_type == "produto" && defined(slug.current)].slug.current\n': ProdutoSlugsQueryResult;
-    '\n  *[_type == "produto" && _id in $ids] {\n    _id, nome, "slug": slug.current, unidade, preco,\n    "sobConsulta": coalesce(sobConsulta, false),\n    "disponivel": coalesce(disponivel, true)\n  }\n': ProdutosPorIdsQueryResult;
+    '\n  *[_type == "produto" && _id in $ids] {\n    _id, nome, "slug": slug.current, unidade, preco,\n    "sobConsulta": coalesce(sobConsulta, false),\n    "disponivel": coalesce(disponivel, true),\n    "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)\n  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())\n] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim }\n  }\n': ProdutosPorIdsQueryResult;
+    '\n  *[_type == "destaque" && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())]\n  | order(coalesce(fim, "9999-12-31") asc, _createdAt desc) [0...8] {\n    _id, titulo, subtitulo, fim, precoPromocional,\n    "imagem": imagem{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n},\n    "produto": select(link->_type == "produto" => link->{\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "promo": *[_type == "destaque" && link._ref == ^._id && defined(precoPromocional)\n  && (!defined(inicio) || inicio <= now()) && (!defined(fim) || fim > now())\n] | order(precoPromocional asc) [0] { "preco": precoPromocional, fim },\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}),\n    "categoria": select(link->_type == "categoria" => link->{ titulo, "slug": slug.current }),\n    "servico": select(link->_type == "servico" => link->{ nome, ctaTexto })\n  }\n': PromocoesQueryResult;
     '\n  *[_type == "capituloHistoria"] | order(ordem asc) {\n    _id, ordem, ano, titulo, "texto": pt::text(texto), fraseMatheus,\n    "midia": midia{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n  }\n': CapitulosQueryResult;
     '\n  *[_id == "configLoja"][0] {\n    nome, endereco, cidade, mapsUrl, telefone, whatsapp, horarios, entrega, formasPagamento\n  }\n': ConfigLojaQueryResult;
   }
