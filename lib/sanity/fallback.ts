@@ -49,6 +49,7 @@ export const configDemo: ConfigLoja = {
     { dia: 'Domingo', fechado: true },
   ],
   entrega: { raioKm: 10, taxa: 'A combinar', texto: 'Entregamos material na sua obra. Peça pelo formulário ou WhatsApp.' },
+  formasPagamento: ['Pix', 'Dinheiro', 'Cartão de débito', 'Cartão de crédito'],
 }
 
 export function filtrarProdutosDemo(categoria: string, q: string) {

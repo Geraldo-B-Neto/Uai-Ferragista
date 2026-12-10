@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PortableText } from 'next-sanity'
+import { AddToCart } from '@/components/cart/AddToCart'
 import { CatalogGrid } from '@/components/catalog/CatalogGrid'
 import { ProductGallery } from '@/components/catalog/ProductGallery'
 import { formatPreco, unidadeLabel, whatsappLink } from '@/lib/brand'
+import { paraCarrinho } from '@/lib/cart/pedido'
 import { sanityImageUrl } from '@/lib/sanity/image'
 import { getConfigLoja, getProdutoDetalhe, getProdutoSlugs } from '@/lib/sanity/data'
 import styles from './produto.module.css'
@@ -60,6 +62,15 @@ export default async function ProdutoPage({ params }: Props) {
           <p className={styles.consulta}>Preço sob consulta</p>
         )}
         <p className={styles.status}>{produto.disponivel ? 'Disponível na loja' : 'Sob encomenda'}</p>
+        <a
+          className={styles.duvida}
+          href={whatsappLink(config.whatsapp, `Olá! Tenho uma dúvida sobre: ${produto.nome}`)}
+          target="_blank"
+          rel="noopener"
+          data-track={`whatsapp:${produto.slug}`}
+        >
+          Tirar dúvida no WhatsApp
+        </a>
       </div>
 
       {Boolean(produto.descricao?.length || produto.especificacoes?.length) && (
@@ -92,15 +103,7 @@ export default async function ProdutoPage({ params }: Props) {
 
       {/* CTA preso acima da barra de atalhos: zona do polegar. */}
       <div className={styles.sticky}>
-        <a
-          className="btn btn-primary"
-          href={whatsappLink(config.whatsapp, `Olá! Quero um orçamento de: ${produto.nome}`)}
-          target="_blank"
-          rel="noopener"
-          data-track={`whatsapp:${produto.slug}`}
-        >
-          Pedir orçamento no WhatsApp
-        </a>
+        <AddToCart produto={paraCarrinho(produto)} variante="pagina" />
       </div>
 
       {produto.relacionados.length > 0 && (
@@ -108,7 +111,7 @@ export default async function ProdutoPage({ params }: Props) {
           <h2 id="relacionados" className={styles.relTitulo}>
             Mais de {produto.categoria.titulo.toLowerCase()}
           </h2>
-          <CatalogGrid produtos={produto.relacionados} whatsapp={config.whatsapp} />
+          <CatalogGrid produtos={produto.relacionados} />
         </section>
       )}
     </article>

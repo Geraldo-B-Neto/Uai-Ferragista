@@ -2,9 +2,9 @@ import type { Produto } from '@/types/content'
 import { ProductCard } from './ProductCard'
 import styles from './CatalogGrid.module.css'
 
-type Props = { produtos: Produto[]; whatsapp: string }
+type Props = { produtos: Produto[] }
 
-export function CatalogGrid({ produtos, whatsapp }: Props) {
+export function CatalogGrid({ produtos }: Props) {
   if (produtos.length === 0) {
     return (
       <p className={styles.empty}>
@@ -16,7 +16,7 @@ export function CatalogGrid({ produtos, whatsapp }: Props) {
     <ul className={styles.grid}>
       {produtos.map((p) => (
         <li key={p._id} className={styles.item}>
-          <ProductCard produto={p} whatsapp={whatsapp} />
+          <ProductCard produto={p} />
         </li>
       ))}
     </ul>

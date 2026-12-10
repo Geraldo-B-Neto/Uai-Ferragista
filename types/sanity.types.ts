@@ -41,6 +41,7 @@ export type ConfigLoja = {
     taxa?: string;
     texto?: string;
   };
+  formasPagamento?: Array<string>;
   redes?: Array<{
     rede?: string;
     url?: string;
@@ -632,8 +633,21 @@ export type ProdutoDetalheQueryResult = {
 export type ProdutoSlugsQueryResult = Array<string>;
 
 // Source: ../lib/sanity/queries.ts
+// Variable: produtosPorIdsQuery
+// Query: *[_type == "produto" && _id in $ids] {    _id, nome, "slug": slug.current, unidade, preco,    "sobConsulta": coalesce(sobConsulta, false),    "disponivel": coalesce(disponivel, true)  }
+export type ProdutosPorIdsQueryResult = Array<{
+  _id: string;
+  nome: string | null;
+  slug: string | null;
+  unidade: "caixa" | "kg" | "lata" | "m" | "m2" | "saco" | "un" | null;
+  preco: number | null;
+  sobConsulta: boolean | false;
+  disponivel: boolean | true;
+}>;
+
+// Source: ../lib/sanity/queries.ts
 // Variable: capitulosQuery
-// Query: *[_type == "capituloHistoria"] | order(ordem asc) {    _id, ordem, ano, titulo, "texto": pt::text(texto), fraseMatheus  }
+// Query: *[_type == "capituloHistoria"] | order(ordem asc) {    _id, ordem, ano, titulo, "texto": pt::text(texto), fraseMatheus,    "midia": midia{  alt, hotspot, crop,  asset->{ _id, metadata{ lqip, dimensions } }}  }
 export type CapitulosQueryResult = Array<{
   _id: string;
   ordem: number | null;
@@ -641,11 +655,23 @@ export type CapitulosQueryResult = Array<{
   titulo: string | null;
   texto: string;
   fraseMatheus: string | null;
+  midia: {
+    alt: string | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    asset: {
+      _id: string;
+      metadata: {
+        lqip: string | null;
+        dimensions: SanityImageDimensions | null;
+      } | null;
+    } | null;
+  } | null;
 }>;
 
 // Source: ../lib/sanity/queries.ts
 // Variable: configLojaQuery
-// Query: *[_id == "configLoja"][0] {    nome, endereco, cidade, mapsUrl, telefone, whatsapp, horarios, entrega  }
+// Query: *[_id == "configLoja"][0] {    nome, endereco, cidade, mapsUrl, telefone, whatsapp, horarios, entrega, formasPagamento  }
 export type ConfigLojaQueryResult =
   | {
       nome: null;
@@ -656,6 +682,7 @@ export type ConfigLojaQueryResult =
       whatsapp: null;
       horarios: null;
       entrega: null;
+      formasPagamento: null;
     }
   | {
       nome: string | null;
@@ -666,6 +693,7 @@ export type ConfigLojaQueryResult =
       whatsapp: null;
       horarios: null;
       entrega: null;
+      formasPagamento: null;
     }
   | {
       nome: string | null;
@@ -687,6 +715,7 @@ export type ConfigLojaQueryResult =
         taxa?: string;
         texto?: string;
       } | null;
+      formasPagamento: Array<string> | null;
     }
   | null;
 
@@ -700,8 +729,9 @@ declare global {
     '\n  *[_type == "produto" && slug.current == $slug][0] {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n': ProdutoPorSlugQueryResult;
     '\n  *[_type == "produto" && slug.current == $slug][0] {\n    _id, nome, "slug": slug.current,\n    "categoria": categoria->{ titulo, "slug": slug.current },\n    marca, descricaoCurta, unidade, preco,\n    "sobConsulta": coalesce(sobConsulta, false),\n    "disponivel": coalesce(disponivel, true),\n    destaque,\n    "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n},\n    "imagens": coalesce(imagens[]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}, []),\n    descricao,\n    especificacoes[]{ _key, rotulo, valor },\n    "relacionados": *[_type == "produto" && categoria._ref == ^.categoria._ref && _id != ^._id]\n      | order(destaque desc, nome asc) [0...4] {\n  _id, nome, "slug": slug.current,\n  "categoria": categoria->{ titulo, "slug": slug.current },\n  marca, descricaoCurta, unidade, preco,\n  "sobConsulta": coalesce(sobConsulta, false),\n  "disponivel": coalesce(disponivel, true),\n  destaque,\n  "imagem": imagens[0]{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n}\n  }\n': ProdutoDetalheQueryResult;
     '\n  *[_type == "produto" && defined(slug.current)].slug.current\n': ProdutoSlugsQueryResult;
-    '\n  *[_type == "capituloHistoria"] | order(ordem asc) {\n    _id, ordem, ano, titulo, "texto": pt::text(texto), fraseMatheus\n  }\n': CapitulosQueryResult;
-    '\n  *[_id == "configLoja"][0] {\n    nome, endereco, cidade, mapsUrl, telefone, whatsapp, horarios, entrega\n  }\n': ConfigLojaQueryResult;
+    '\n  *[_type == "produto" && _id in $ids] {\n    _id, nome, "slug": slug.current, unidade, preco,\n    "sobConsulta": coalesce(sobConsulta, false),\n    "disponivel": coalesce(disponivel, true)\n  }\n': ProdutosPorIdsQueryResult;
+    '\n  *[_type == "capituloHistoria"] | order(ordem asc) {\n    _id, ordem, ano, titulo, "texto": pt::text(texto), fraseMatheus,\n    "midia": midia{\n  alt, hotspot, crop,\n  asset->{ _id, metadata{ lqip, dimensions } }\n}\n  }\n': CapitulosQueryResult;
+    '\n  *[_id == "configLoja"][0] {\n    nome, endereco, cidade, mapsUrl, telefone, whatsapp, horarios, entrega, formasPagamento\n  }\n': ConfigLojaQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

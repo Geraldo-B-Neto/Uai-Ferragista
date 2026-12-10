@@ -18,7 +18,7 @@ export default async function Home() {
     <>
       <Hero whatsapp={config.whatsapp} />
       <Etapas categorias={categorias} />
-      <Destaques produtos={destaques} whatsapp={config.whatsapp} />
+      <Destaques produtos={destaques} />
       <Entrega entrega={config.entrega} />
       <Sobre capitulos={capitulos} />
       <Localizacao config={config} />

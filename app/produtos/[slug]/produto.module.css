@@ -58,6 +58,16 @@
   color: var(--muted);
 }
 
+.duvida {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 .detalhes {
   display: grid;
   gap: var(--space-12);
@@ -120,7 +130,7 @@
 /* CTA preso acima da barra de atalhos: zona do polegar. */
 .sticky {
   position: sticky;
-  bottom: calc(var(--shortcut-space) + var(--space-3));
+  bottom: calc(var(--shortcut-space) + var(--cart-space, 0px) + var(--space-3));
   z-index: 10;
   display: grid;
 }

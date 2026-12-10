@@ -67,6 +67,15 @@ export const produtoSlugsQuery = defineQuery(`
   *[_type == "produto" && defined(slug.current)].slug.current
 `)
 
+// Carrinho: confere nome, preço e estoque atuais dos itens guardados no aparelho.
+export const produtosPorIdsQuery = defineQuery(`
+  *[_type == "produto" && _id in $ids] {
+    _id, nome, "slug": slug.current, unidade, preco,
+    "sobConsulta": coalesce(sobConsulta, false),
+    "disponivel": coalesce(disponivel, true)
+  }
+`)
+
 export const capitulosQuery = defineQuery(`
   *[_type == "capituloHistoria"] | order(ordem asc) {
     _id, ordem, ano, titulo, "texto": pt::text(texto), fraseMatheus,
@@ -76,6 +85,6 @@ export const capitulosQuery = defineQuery(`
 
 export const configLojaQuery = defineQuery(`
   *[_id == "configLoja"][0] {
-    nome, endereco, cidade, mapsUrl, telefone, whatsapp, horarios, entrega
+    nome, endereco, cidade, mapsUrl, telefone, whatsapp, horarios, entrega, formasPagamento
   }
 `)

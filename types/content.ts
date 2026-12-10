@@ -83,4 +83,9 @@ export type ConfigLoja = {
   whatsapp: string
   horarios: HorarioDia[]
   entrega: { raioKm: number; taxa?: string; texto: string }
+  /** Opções mostradas no carrinho. O pagamento é combinado no WhatsApp, nunca no site. */
+  formasPagamento?: string[]
 }
+
+/** Dados mínimos de um produto para conferir o carrinho. */
+export type ProdutoPreco = Pick<Produto, '_id' | 'nome' | 'slug' | 'unidade' | 'preco' | 'sobConsulta' | 'disponivel'>

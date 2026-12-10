@@ -1,13 +1,15 @@
 import Link from 'next/link'
 import { SanityImage } from '@/components/ui/SanityImage'
-import { formatPreco, unidadeLabel, whatsappLink } from '@/lib/brand'
+import { AddToCart } from '@/components/cart/AddToCart'
+import { formatPreco, unidadeLabel } from '@/lib/brand'
+import { paraCarrinho } from '@/lib/cart/pedido'
 import type { Produto } from '@/types/content'
 import styles from './ProductCard.module.css'
 
-type Props = { produto: Produto; whatsapp: string }
+type Props = { produto: Produto }
 
 /** Foto, nome, preço e uma ação. Nada além disso. */
-export function ProductCard({ produto, whatsapp }: Props) {
+export function ProductCard({ produto }: Props) {
   const temPreco = !produto.sobConsulta && typeof produto.preco === 'number'
   const unidade = unidadeLabel[produto.unidade] ?? produto.unidade
   return (
@@ -33,18 +35,10 @@ export function ProductCard({ produto, whatsapp }: Props) {
         ) : (
           <p className={styles.consulta}>Sob consulta</p>
         )}
-        <a
-          className={styles.orcar}
-          href={whatsappLink(whatsapp, `Olá! Quero um orçamento de: ${produto.nome}`)}
-          target="_blank"
-          rel="noopener"
-          aria-label={`Pedir orçamento de ${produto.nome} no WhatsApp`}
-          data-track={`whatsapp:${produto.slug}`}
-        >
-          Orçar
-        </a>
+        {!produto.disponivel && <p className={styles.status}>Sob encomenda</p>}
       </div>
-      {!produto.disponivel && <p className={styles.status}>Sob encomenda</p>}
+      {/* Única ilha de JS do cartão. */}
+      <AddToCart produto={paraCarrinho(produto)} />
     </article>
   )
 }

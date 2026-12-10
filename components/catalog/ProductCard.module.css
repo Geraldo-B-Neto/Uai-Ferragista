@@ -41,10 +41,12 @@
 
 .rodape {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-2);
   margin-top: auto;
+  min-height: 2.25rem;
 }
 
 .preco {
@@ -77,26 +79,6 @@
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--muted);
-}
-
-.orcar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  min-width: var(--tap-min);
-  min-height: var(--tap-min);
-  padding-inline: var(--space-3);
-  border: var(--border);
-  font-size: var(--text-sm);
-  font-weight: 750;
-  text-decoration: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.orcar:active {
-  transform: scale(0.95);
 }
 
 .status {

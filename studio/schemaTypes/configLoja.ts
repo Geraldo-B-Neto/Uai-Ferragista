@@ -45,6 +45,16 @@ export const configLoja = defineType({
       ],
     }),
     defineField({
+      name: 'formasPagamento',
+      title: 'Formas de pagamento',
+      type: 'array',
+      description: 'Opções que o cliente escolhe no carrinho do site. Nada é cobrado pelo site: o pagamento é combinado no WhatsApp.',
+      of: [defineArrayMember({ type: 'string' })],
+      options: { layout: 'tags' },
+      initialValue: ['Pix', 'Dinheiro', 'Cartão de débito', 'Cartão de crédito'],
+      validation: (r) => r.unique().max(8),
+    }),
+    defineField({
       name: 'redes',
       title: 'Redes sociais',
       type: 'array',

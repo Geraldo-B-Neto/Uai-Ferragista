@@ -64,6 +64,15 @@ Configuração que o script cria (para conferir ou fazer à mão em sanity.io/ma
 - Projeção: `{ _type, "slug": slug.current }`
 - Secret: o mesmo valor de `SANITY_REVALIDATE_SECRET`
 
+## Carrinho e pedido pelo WhatsApp
+
+- O cliente adiciona produtos no catálogo ou na página do produto. O carrinho fica salvo no próprio aparelho (`localStorage`), sem login.
+- Em `/carrinho` ele ajusta as quantidades, escolhe retirada ou entrega e a forma de pagamento, e o botão monta a mensagem e abre o WhatsApp da loja (`configLoja.whatsapp`).
+- **O site não cobra nada.** A forma de pagamento só vai escrita na mensagem; valores e pagamento são confirmados no WhatsApp.
+- As formas de pagamento são editadas no Studio, em **Configurações da loja > Formas de pagamento**. Se estiver vazio, o site usa Pix, Dinheiro, Cartão de débito e Cartão de crédito.
+- Ao abrir o carrinho, o site confere nome, preço e estoque de cada item com o Sanity e avisa se algum preço mudou.
+- Código: `lib/cart/` (regras, mensagem, store e server action) e `components/cart/`.
+
 ## Supabase
 
 Aplique a migração em `supabase/migrations/0001_init.sql` pelo SQL Editor ou com `npx supabase db push`.
