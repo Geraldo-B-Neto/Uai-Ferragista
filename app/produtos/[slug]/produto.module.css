@@ -32,6 +32,7 @@
 
 .price {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-2);
   color: var(--muted);
@@ -49,6 +50,15 @@
   line-height: 1.1;
 }
 
+.de {
+  flex-basis: 100%;
+  font-size: var(--text-md);
+}
+
+.promo {
+  font-weight: 700;
+}
+
 .consulta {
   font-size: var(--text-lg);
   font-weight: 700;
@@ -56,6 +66,16 @@
 
 .status {
   color: var(--muted);
+}
+
+.duvida {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .detalhes {
@@ -120,7 +140,7 @@
 /* CTA preso acima da barra de atalhos: zona do polegar. */
 .sticky {
   position: sticky;
-  bottom: calc(var(--shortcut-space) + var(--space-3));
+  bottom: calc(var(--shortcut-space) + var(--cart-space, 0px) + var(--space-3));
   z-index: 10;
   display: grid;
 }

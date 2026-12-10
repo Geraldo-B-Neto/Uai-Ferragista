@@ -1,0 +1,125 @@
+.promocoes {
+  padding-bottom: 0;
+}
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+/* Um cartão e um pedaço do próximo à vista: convida a arrastar. */
+.rail {
+  display: flex;
+  gap: var(--space-4);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 min(80vw, 22rem);
+  scroll-snap-align: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.media {
+  margin-bottom: var(--space-1);
+  background: var(--paper-cool);
+}
+
+.img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+.titulo {
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+}
+
+.titulo a {
+  text-decoration: none;
+}
+
+.titulo a:hover {
+  text-decoration: underline;
+}
+
+.sub {
+  color: var(--muted);
+}
+
+.preco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+
+.de {
+  flex-basis: 100%;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* Etiqueta de preço: amarelo com sombra dura. */
+.etiqueta {
+  padding: 2px var(--space-2);
+  background: var(--yellow);
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+  font-variation-settings: var(--wdth-condensed);
+  font-size: 1.75rem;
+  font-weight: 850;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.unidade {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.consulta {
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.validade {
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.acao {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.btn {
+  width: 100%;
+}
+
+@media (min-width: 64rem) {
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+}

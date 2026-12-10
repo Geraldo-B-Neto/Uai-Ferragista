@@ -7,7 +7,7 @@ export const sanityClient = isSanityConfigured
       projectId,
       dataset,
       apiVersion,
-      useCdn: true,
+      useCdn: false,
       perspective: 'published',
       token: process.env.SANITY_API_READ_TOKEN || undefined,
     })
@@ -15,7 +15,7 @@ export const sanityClient = isSanityConfigured
 
 type FetchArgs<T> = {
   query: string
-  params?: Record<string, string | number | boolean | null>
+  params?: Record<string, string | number | boolean | null | string[]>
   /** Tags para revalidação sob demanda. Padrão: sanity:<_type> */
   tags: string[]
   /** Conteúdo de demonstração usado enquanto o Sanity não está configurado. */
@@ -29,7 +29,9 @@ const REVALIDATE = process.env.NODE_ENV === 'development' ? 0 : 3600
 export async function fetchContent<T>({ query, params = {}, tags, fallback }: FetchArgs<T>): Promise<T> {
   if (!sanityClient) return fallback()
   return sanityClient.fetch<T>(query, params, {
-    useCdn: REVALIDATE > 0,
+    // Sem a CDN do Sanity: o cache de dados do Next já segura a carga. Com a CDN, o webhook
+    // chega antes de ela atualizar e o site guardaria a versão velha por mais 1 h.
+    useCdn: false,
     next: { revalidate: REVALIDATE, tags },
   })
 }

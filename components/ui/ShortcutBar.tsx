@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { CartStrip } from '@/components/cart/CartStrip'
 import { shortcuts, type ShortcutId } from '@/lib/brand'
 import { track } from '@/lib/track'
 import styles from './ShortcutBar.module.css'
@@ -108,6 +109,7 @@ export function ShortcutBar() {
 
   return (
     <nav ref={navRef} className={styles.bar} aria-label="Atalhos" data-hidden="false">
+      {pathname !== '/carrinho' && <CartStrip />}
       <ul className={styles.list}>
         {shortcuts.map((s) => (
           <li key={s.id}>

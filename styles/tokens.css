@@ -64,6 +64,9 @@
   --tap-min: 48px;
   --shortcut-h: 62px;
   --shortcut-space: calc(var(--shortcut-h) + env(safe-area-inset-bottom));
+  /* Altura extra da faixa do carrinho, ligada só quando ela aparece (ver globals.css). */
+  --cart-strip-h: 52px;
+  --cart-space: 0px;
 
   /* Movimento */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

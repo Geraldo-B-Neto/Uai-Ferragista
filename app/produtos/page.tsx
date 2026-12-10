@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CatalogGrid } from '@/components/catalog/CatalogGrid'
 import { FilterChips } from '@/components/catalog/FilterChips'
-import { getCategorias, getConfigLoja, getProdutos } from '@/lib/sanity/data'
+import { getCategorias, getProdutos } from '@/lib/sanity/data'
 import styles from './produtos.module.css'
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ type Props = { searchParams: Promise<{ categoria?: string; q?: string }> }
 export default async function ProdutosPage({ searchParams }: Props) {
   const { categoria = '', q = '' } = await searchParams
   const busca = q.slice(0, 60)
-  const [categorias, produtos, config] = await Promise.all([getCategorias(), getProdutos(categoria, busca), getConfigLoja()])
+  const [categorias, produtos] = await Promise.all([getCategorias(), getProdutos(categoria, busca)])
   const ativa = categorias.find((c) => c.slug === categoria)
 
   return (
@@ -44,7 +44,7 @@ export default async function ProdutosPage({ searchParams }: Props) {
       <p className={styles.count} aria-live="polite">
         {produtos.length} {produtos.length === 1 ? 'produto' : 'produtos'}
       </p>
-      <CatalogGrid produtos={produtos} whatsapp={config.whatsapp} />
+      <CatalogGrid produtos={produtos} />
     </div>
   )
 }

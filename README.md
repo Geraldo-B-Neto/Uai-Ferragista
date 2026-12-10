@@ -64,6 +64,23 @@ Configuração que o script cria (para conferir ou fazer à mão em sanity.io/ma
 - Projeção: `{ _type, "slug": slug.current }`
 - Secret: o mesmo valor de `SANITY_REVALIDATE_SECRET`
 
+## Carrinho e pedido pelo WhatsApp
+
+- O cliente adiciona produtos no catálogo ou na página do produto. O carrinho fica salvo no próprio aparelho (`localStorage`), sem login.
+- Em `/carrinho` ele ajusta as quantidades, escolhe retirada ou entrega e a forma de pagamento, e o botão monta a mensagem e abre o WhatsApp da loja (`configLoja.whatsapp`).
+- **O site não cobra nada.** A forma de pagamento só vai escrita na mensagem; valores e pagamento são confirmados no WhatsApp.
+- As formas de pagamento são editadas no Studio, em **Configurações da loja > Formas de pagamento**. Se estiver vazio, o site usa Pix, Dinheiro, Cartão de débito e Cartão de crédito.
+- Ao abrir o carrinho, o site confere nome, preço e estoque de cada item com o Sanity e avisa se algum preço mudou.
+- Código: `lib/cart/` (regras, mensagem, store e server action) e `components/cart/`.
+
+## Promoções
+
+- Cadastre em **Destaque / Promoção** no Studio. A seção "Promoções" da home mostra as que estão no ar entre "Válido de" e "Válido até" (vazios = sempre no ar).
+- **Leva para um produto + preço promocional:** o preço vale no site todo (riscado "de/por" no catálogo e na página do produto) e entra no carrinho e na mensagem do WhatsApp como "(promoção)".
+- **Leva para uma categoria:** abre o catálogo filtrado. **Serviço ou nada:** botão para o WhatsApp.
+- Início e fim por data não disparam o webhook: a promoção entra e sai do ar em até 1 hora do horário marcado.
+- "Mostrar em Mais pedidos" (no produto) é outra coisa: a prateleira "Mais pedidos", sem mudar preço.
+
 ## Supabase
 
 Aplique a migração em `supabase/migrations/0001_init.sql` pelo SQL Editor ou com `npx supabase db push`.

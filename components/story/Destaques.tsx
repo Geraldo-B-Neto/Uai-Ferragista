@@ -6,7 +6,7 @@ import { SectionIcon } from './SectionIcon'
 import styles from './Destaques.module.css'
 
 /** Prateleira horizontal com scroll-snap nativo: sem biblioteca, sem JS. */
-export function Destaques({ produtos, whatsapp }: { produtos: Produto[]; whatsapp: string }) {
+export function Destaques({ produtos }: { produtos: Produto[] }) {
   return (
     <section id="produtos" className={`section ${styles.destaques}`} aria-labelledby="destaques-title">
       <div className={`container ${styles.head}`}>
@@ -22,7 +22,7 @@ export function Destaques({ produtos, whatsapp }: { produtos: Produto[]; whatsap
       <ul className={styles.rail}>
         {produtos.map((p) => (
           <li key={p._id} className={styles.slide}>
-            <ProductCard produto={p} whatsapp={whatsapp} />
+            <ProductCard produto={p} />
           </li>
         ))}
       </ul>

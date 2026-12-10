@@ -1,0 +1,22 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-12) var(--section-y);
+}
+
+.voltar {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-weight: 650;
+}
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.head h1 {
+  font-size: var(--text-h2);
+}
